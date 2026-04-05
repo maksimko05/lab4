@@ -41,6 +41,10 @@ void OldNokia::showContacts(){
 
 NewNokia::NewNokia(int number) : OldNokia(number) {};
 
+void NewNokia::call(const string name){
+    cout << "Calling to " << name << " with NewNokia" << endl;
+}
+
 void NewNokia::takePhoto() {
     photos.push_back(generateUUID() + ".jpg");
 }
@@ -59,7 +63,11 @@ void NewNokia::removePhoto(int index) {
     }
 }
 
-Smartphone::Smartphone(int number, vector<string> baseApps) : NewNokia(number), apps(baseApps) {};
+Smartphone::Smartphone(int number, vector<string> baseApps) : NewNokia(number), OldNokia(number), apps(baseApps) {};
+
+void Smartphone::call(const string name){
+    cout << "Calling to " << name << " with Smartphone" << endl;
+}
 
 void Smartphone::installApp(string name) {
     apps.push_back(name);
@@ -91,7 +99,11 @@ void Smartphone::launchApp(string name) {
     cout << "App not found." << endl;
 }
 
-Samsung::Samsung(int number, vector<string> baseApps) : Smartphone(number, baseApps) {};
+Samsung::Samsung(int number, vector<string> baseApps) : NewNokia(number), Smartphone(number, baseApps), OldNokia(number) {};
+
+void Samsung::call(const string name){
+    cout << "Calling to " << name << " with Samsung" << endl;
+}
 
 void Samsung::takePhoto100xZoom() {
     cout << "Taking photo with 100x zoom..." << endl;
@@ -100,7 +112,11 @@ void Samsung::takePhoto100xZoom() {
 
 Icloud::Icloud() {};
 
-Iphone::Iphone(int number, vector<string> baseApps) : Smartphone(number, baseApps) {};
+Iphone::Iphone(int number, vector<string> baseApps) : NewNokia(number), Smartphone(number, baseApps), OldNokia(number) {};
+
+void Iphone::call(const string name){
+    cout << "Calling to " << name << " with iPhone" << endl;
+}
 
 void Iphone::syncWithIcloud(Icloud icloud) {
     for(const auto& photo : icloud.getPhotos()) {
@@ -126,7 +142,11 @@ void Icloud::addPhoto(string photo) {
     photos.push_back(photo);
 }
 
-Xiaomi::Xiaomi(int number, vector<string> baseApps) : Smartphone(number, baseApps) {};
+Xiaomi::Xiaomi(int number, vector<string> baseApps) : NewNokia(number), Smartphone(number, baseApps), OldNokia(number) {};
+
+void Xiaomi::call(const string name){
+    cout << "Calling to " << name << " with Xiaomi" << endl;
+}
 
 void Xiaomi::startConferenceCall(vector<string> contacts) {
     string result = "Starting conference call with: ";
